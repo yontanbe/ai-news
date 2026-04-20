@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark light;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 antialiased;
+    background-image:
+      radial-gradient(1200px 500px at 10% -10%, rgba(16,163,127,0.12), transparent 70%),
+      radial-gradient(900px 400px at 100% 0%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-accent/30 text-ink-50;
+  }
+}
+
+@layer components {
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink-700 bg-ink-800/60
+           px-2.5 py-1 text-xs text-ink-200 transition hover:border-ink-500 hover:text-white;
+  }
+  .chip-active {
+    @apply border-accent/60 bg-accent/15 text-accent;
+  }
+  .card {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-ink-800
+           bg-ink-900/60 backdrop-blur transition hover:border-ink-600 hover:bg-ink-900;
+  }
+}
